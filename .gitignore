@@ -1,0 +1,22 @@
+﻿# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Test and report folders
+.pytest_cache/
+allure-results/
+allure-report/   # ы будем добавлять allure-report вручную, поэтому исключаем его из автоматического добавления
+htmlcov/
+.coverage
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
