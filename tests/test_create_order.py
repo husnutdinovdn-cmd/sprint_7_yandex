@@ -4,7 +4,7 @@ import pytest
 import requests
 
 from config import BASE_URL
-from helpers import get_default_order_payload
+from helpers import get_order_payload_with_color
 
 
 @allure.feature("Orders")
@@ -18,18 +18,15 @@ class TestCreateOrder:
             ["BLACK"],
             ["GREY"],
             ["BLACK", "GREY"],
-            [],
+            None,
         ],
         ids=["one_color_black", "one_color_grey", "both_colors", "no_color"],
     )
-    @allure.title("Создание заказа с цветом: {color}")
+    @allure.title("Создание заказа: цвет {color}")
     def test_create_order_with_color_parametrized(self, color):
-        payload = get_default_order_payload()
-        if color:
-            payload["color"] = color
-        else:
-            payload.pop("color", None)
-        response = requests.post(f"{BASE_URL}/orders", json=payload)
+        payload = get_order_payload_with_color(color)
+        with allure.step("POST /api/v1/orders — создание заказа"):
+            response = requests.post(f"{BASE_URL}/orders", json=payload)
         assert response.status_code == 201, (
             f"Ожидался код 201, получен {response.status_code}, тело: {response.text}"
         )

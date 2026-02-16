@@ -6,6 +6,13 @@ import requests
 
 from config import BASE_URL
 
+# Ожидаемые тексты сообщений об ошибках API (для проверки конкретного текста в message)
+# API может возвращать расширенный текст, проверяем вхождение
+MESSAGE_DUPLICATE_LOGIN = "Этот логин уже используется"
+MESSAGE_INSUFFICIENT_DATA_CREATE = "Недостаточно данных для создания учетной записи"
+MESSAGE_INSUFFICIENT_DATA_LOGIN = "Недостаточно данных для входа"
+MESSAGE_ACCOUNT_NOT_FOUND = "Учетная запись не найдена"
+
 
 def generate_random_string(length: int) -> str:
     """Генерирует строку из букв нижнего регистра заданной длины."""
@@ -49,3 +56,16 @@ def get_default_order_payload():
         "deliveryDate": "2025-02-20",
         "comment": "Тестовый заказ",
     }
+
+
+def get_order_payload_with_color(color):
+    """
+    Возвращает тело заказа с заданным цветом.
+    color: ["BLACK"], ["GREY"], ["BLACK", "GREY"] или None (поле color не передаётся).
+    """
+    payload = get_default_order_payload().copy()
+    if color is not None:
+        payload["color"] = color
+    else:
+        payload.pop("color", None)
+    return payload

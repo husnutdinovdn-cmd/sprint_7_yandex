@@ -12,7 +12,8 @@ class TestGetOrdersList:
 
     @allure.title("В теле ответа возвращается список заказов")
     def test_get_orders_list_returns_list(self):
-        response = requests.get(f"{BASE_URL}/orders")
+        with allure.step("GET /api/v1/orders — получение списка заказов"):
+            response = requests.get(f"{BASE_URL}/orders")
         assert response.status_code == 200
         body = response.json()
         assert "orders" in body, "В ответе должно быть поле orders"
